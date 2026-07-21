@@ -88,42 +88,54 @@ struct PaywallView: View {
 
     private var purchaseArea: some View {
         VStack(spacing: 12) {
-            if let price = subscription.priceLine {
-                Text(price)
-                    .font(.title3.weight(.semibold))
+            if subscription.isSubscribed {
+                Label("Подписка активна", systemImage: "checkmark.seal.fill")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.green)
+                    .padding(.vertical, 8)
+
+                Text("Управлять подпиской можно в настройках Apple ID.")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
             } else {
-                ProgressView().padding(.vertical, 4)
-            }
-
-            Button {
-                Task { await subscription.buy() }
-            } label: {
-                Group {
-                    if subscription.busy {
-                        ProgressView().tint(.white)
-                    } else {
-                        Text("Подписаться")
-                            .font(.body.weight(.semibold))
-                    }
+                if let price = subscription.priceLine {
+                    Text(price)
+                        .font(.title3.weight(.semibold))
+                } else {
+                    ProgressView().padding(.vertical, 4)
                 }
-                .frame(maxWidth: .infinity, minHeight: 50)
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(.orange)
-            .disabled(subscription.package == nil || subscription.busy)
 
-            if let error = subscription.errorText {
-                Text(error)
-                    .font(.footnote)
-                    .foregroundStyle(.red)
+                Button {
+                    Task { await subscription.buy() }
+                } label: {
+                    Group {
+                        if subscription.busy {
+                            ProgressView().tint(.white)
+                        } else {
+                            Text("Подписаться")
+                                .font(.body.weight(.semibold))
+                        }
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 50)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.orange)
+                .disabled(subscription.package == nil || subscription.busy)
+
+                if let error = subscription.errorText {
+                    Text(error)
+                        .font(.footnote)
+                        .foregroundStyle(.red)
+                        .multilineTextAlignment(.center)
+                }
+
+                // Обязательное раскрытие условий автопродления.
+                Text(disclosure)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
-
-            // Обязательное раскрытие условий автопродления.
-            Text(disclosure)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
 
             HStack(spacing: 16) {
                 Button("Восстановить покупки") {

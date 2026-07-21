@@ -13,10 +13,23 @@ struct ContentView: View {
     @State private var subscription = Subscription.shared
     @State private var stats = GameStats.shared
     @State private var tab = "search"
+    @AppStorage("onboarded") private var onboarded = false
 
     /// Бесплатно — пока не выучено freeWordLimit слов. Дальше только по подписке.
     private var locked: Bool {
         !subscription.isSubscribed && stats.mastered >= Subscription.freeWordLimit
+    }
+
+    /// Оба экрана показываются поверх всего, поэтому идут через один
+    /// fullScreenCover: два одновременно SwiftUI показать не может.
+    private enum Cover: Int, Identifiable {
+        case onboarding, paywall
+        var id: Int { rawValue }
+    }
+
+    private var cover: Cover? {
+        if !onboarded { return .onboarding }
+        return locked ? .paywall : nil
     }
 
     var body: some View {
@@ -32,8 +45,13 @@ struct ContentView: View {
             }
         }
         .environment(store)
-        .fullScreenCover(isPresented: .constant(locked)) {
-            PaywallView(mastered: stats.mastered, dismissible: false)
+        .fullScreenCover(item: .constant(cover)) { which in
+            switch which {
+            case .onboarding:
+                OnboardingView { onboarded = true }
+            case .paywall:
+                PaywallView(mastered: stats.mastered, dismissible: false)
+            }
         }
         .onChange(of: notifications.quizRequested) {
             if notifications.quizRequested {

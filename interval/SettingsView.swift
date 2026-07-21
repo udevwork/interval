@@ -14,7 +14,6 @@ struct SettingsView: View {
     @State private var subscription = Subscription.shared
     @State private var pending = 0
     @State private var showPaywall = false
-    @State private var doc: LegalDoc?
 
     private var level: Binding<Double> {
         Binding(get: { Double(settings.startLevel) },
@@ -78,7 +77,6 @@ struct SettingsView: View {
         .sheet(isPresented: $showPaywall) {
             PaywallView(mastered: GameStats.shared.mastered, dismissible: true)
         }
-        .sheet(item: $doc) { LegalView(doc: $0) }
         .onAppear {
             streak.refresh()
             refresh()
@@ -121,46 +119,18 @@ struct SettingsView: View {
         }
     }
 
+    /// Без цен и пояснений: всё это уже есть на самом пейволе, а дублировать
+    /// ценник в настройках — лишний повод почувствовать, что из тебя тянут деньги.
     private var subscriptionSection: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text("Подписка")
-                .font(.title2.weight(.semibold))
-                .padding(.bottom, 4)
-
-            if subscription.isSubscribed {
-                Text("Подписка активна — спасибо! Управлять ей можно в настройках Apple ID.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .padding(.bottom, 16)
-            } else {
-                Text("Бесплатно доступны первые \(Subscription.freeWordLimit) выученных слов. Дальше нужна подписка.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .padding(.bottom, 16)
-
-                Button {
-                    showPaywall = true
-                } label: {
-                    Text(subscription.priceLine.map { "Оформить подписку · \($0)" } ?? "Оформить подписку")
-                        .font(.body.weight(.semibold))
-                        .frame(maxWidth: .infinity, minHeight: 48)
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(.orange)
-                .padding(.bottom, 12)
-            }
-
-            HStack(spacing: 16) {
-                Button("Восстановить покупки") {
-                    Task { await subscription.restore() }
-                }
-                Button("Конфиденциальность") { doc = .privacy }
-                Button("Условия") { doc = .terms }
-            }
-            .font(.caption)
-            .buttonStyle(.plain)
-            .foregroundStyle(.secondary)
+        Button {
+            showPaywall = true
+        } label: {
+            Text("Премиум")
+                .font(.body.weight(.semibold))
+                .frame(maxWidth: .infinity, minHeight: 50)
         }
+        .buttonStyle(.borderedProminent)
+        .tint(.orange)
     }
 
     private func stat(value: String, caption: String, tint: Color, icon: String) -> some View {
