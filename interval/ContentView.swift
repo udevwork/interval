@@ -2,20 +2,33 @@
 //  ContentView.swift
 //  interval
 //
-//  Created by Denis Kotelnikov on 21.07.2026.
-//
 
 import SwiftUI
 
 struct ContentView: View {
+    @State private var store = DictionaryStore()
+    @State private var notifications = NotificationManager.shared
+    @State private var tab = "search"
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView(selection: $tab) {
+            Tab("Поиск", systemImage: "magnifyingglass", value: "search") {
+                SearchView()
+            }
+            Tab("Игра", systemImage: "square.stack.3d.up", value: "quiz") {
+                QuizView()
+            }
+            Tab("Настройки", systemImage: "slider.horizontal.3", value: "settings") {
+                SettingsView()
+            }
         }
-        .padding()
+        .environment(store)
+        .onChange(of: notifications.quizRequested) {
+            if notifications.quizRequested {
+                tab = "quiz"
+                notifications.quizRequested = false
+            }
+        }
     }
 }
 
