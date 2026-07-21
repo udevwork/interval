@@ -42,24 +42,35 @@ user-generated content, so those flows are not applicable.
 
 3. PURPOSE AND TARGET AUDIENCE
 
-interval is a vocabulary app that helps Russian speakers learn English words
-using spaced repetition.
+interval helps Russian-speaking people build an English vocabulary through
+spaced repetition.
 
-Problem it solves: most language-learning apps bundle courses, lessons, badges,
-levels and gamified characters. Learners spend more time navigating the
-interface than actually memorising words. Many users only want to build
-vocabulary and nothing else.
+Target audience: Russian-speaking users in Ukraine and Ukrainians living across
+Europe, as well as users in Russia, Georgia, Belarus and other countries where
+Russian is widely spoken. For many of them English is needed for work, study,
+relocation or daily life abroad. The interface is in Russian; the vocabulary
+being learned is English. Word difficulty spans CEFR levels A1 to C1, so the
+app suits both people starting from scratch and advanced learners.
 
-Value it provides: the app does exactly one thing. It shows an English word
-with six possible Russian translations; the user picks the correct one. Words
-answered incorrectly return within 90 seconds. Words answered correctly return
-after 4 hours, then 8, then 16, each interval doubling. Twenty words are kept
-in active rotation at a time; once a word is learned it leaves rotation and a
-new one takes its place, moving gradually from CEFR level A1 to C1.
+Problem it solves: vocabulary apps tend to accumulate features over time —
+courses, lessons, badges, levels, gamified characters, daily challenges. Every
+addition makes the app harder to navigate and competes for attention with the
+words themselves. Learners spend their session working out the interface,
+lose momentum, and stop coming back.
 
-Target audience: Russian-speaking adults who already know they want to expand
-their English vocabulary — beginners through advanced learners. The interface
-is in Russian; the words being learned are English.
+Value it provides: the app is deliberately kept simple, so that nothing
+distracts from the material being learned. It is built for long-term, habitual
+study rather than a short burst of engagement — a session takes about a minute,
+and the app is designed to be opened repeatedly over months.
+
+How it works: the app shows an English word with six possible Russian
+translations and the user picks the correct one. A word answered incorrectly
+returns within 90 seconds, in the same session. A word answered correctly
+returns after 4 hours, then 8, then 16, each interval doubling, so that it
+resurfaces at the point where it would otherwise start to fade. Twenty words
+are kept in active rotation at a time; once a word is learned it leaves
+rotation and a new one takes its place, progressing gradually from level A1
+towards C1.
 
 4. HOW TO SET UP AND ACCESS THE MAIN FEATURES
 
@@ -104,13 +115,11 @@ There is no backend of our own, no user accounts, no authentication service,
 no analytics or attribution SDK, no advertising, no tracking, and no AI or
 machine-learning service. Network access is used only for the subscription.
 
-The dictionary is compiled offline and shipped inside the app binary. It draws
-on openly licensed data:
-- English–Russian translations and IPA transcriptions: FreeDict eng-rus,
-  derived from Wiktionary, licensed CC BY-SA 3.0.
-- Semantic topic categories: Princeton WordNet 3.1, WordNet License.
-- Word frequency ordering: OpenSubtitles 2018 frequency lists, CC BY-SA 4.0.
-Attribution for these sources is included in the app's Terms of Use.
+The dictionary is not a service: it is compiled ahead of time from openly
+licensed linguistic data and shipped inside the app binary, so the learning
+features work with no network connection at all.
+
+[ДОБАВИТЬ САМОМУ: перечень источников словаря с лицензиями]
 
 6. REGIONAL DIFFERENCES
 
@@ -128,11 +137,12 @@ language-learning content only. It makes no medical, financial or legal claims,
 offers no certification, and is not affiliated with or endorsed by any
 educational institution, publisher, or examination body.
 
-The linguistic data bundled with the app comes from the openly licensed sources
-listed in section 5 (CC BY-SA 3.0, CC BY-SA 4.0, and the WordNet License).
-Attribution for each is included in the app's Terms of Use as those licences
-require. Word difficulty is labelled using the Common European Framework of
-Reference (CEFR), which is a public reference standard.
+The linguistic data bundled with the app comes from openly licensed sources,
+used in accordance with their licences. Word difficulty is labelled using the
+Common European Framework of Reference (CEFR), which is a public reference
+standard.
+
+[ДОБАВИТЬ САМОМУ: источники и лицензии, если решишь их указать здесь]
 ```
 
 ---
