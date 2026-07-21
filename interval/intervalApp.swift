@@ -12,6 +12,7 @@ import SwiftData
 struct intervalApp: App {
     init() {
         _ = NotificationManager.shared
+        Subscription.shared.start()
     }
 
     var body: some Scene {

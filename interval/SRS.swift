@@ -7,6 +7,7 @@
 
 import Foundation
 import SwiftData
+import Observation
 
 @Model
 final class WordProgress {
@@ -26,6 +27,25 @@ final class WordProgress {
         self.dueAt = dueAt
         self.addedAt = .now
         self.mastered = false
+    }
+}
+
+/// Счётчики прогресса в одном месте: их читает и экран игры, и проверка лимита
+/// бесплатных слов в ContentView. Обновляются после каждого ответа, поэтому
+/// опрашивать базу по таймеру не нужно.
+@Observable
+final class GameStats {
+    static let shared = GameStats()
+
+    private(set) var learning = 0
+    private(set) var mastered = 0
+
+    private init() {}
+
+    func refresh(context: ModelContext) {
+        let counts = SRS.stats(context: context)
+        learning = counts.learning
+        mastered = counts.mastered
     }
 }
 

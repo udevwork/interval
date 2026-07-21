@@ -16,7 +16,7 @@ struct QuizView: View {
     @State private var options: [String] = []
     @State private var correct = ""
     @State private var picked: String?
-    @State private var stats = (learning: 0, mastered: 0)
+    @State private var stats = GameStats.shared
     @State private var dayJustDone = false
 
     private var answered: Bool { picked != nil }
@@ -222,7 +222,7 @@ struct QuizView: View {
             options = ([answer] + distractors).shuffled()
             picked = nil
             dayJustDone = false
-            stats = SRS.stats(context: context)
         }
+        stats.refresh(context: context)
     }
 }

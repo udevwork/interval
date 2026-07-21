@@ -11,7 +11,10 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var context
     @State private var settings = Settings.shared
     @State private var streak = Streak.shared
+    @State private var subscription = Subscription.shared
     @State private var pending = 0
+    @State private var showPaywall = false
+    @State private var doc: LegalDoc?
 
     private var level: Binding<Double> {
         Binding(get: { Double(settings.startLevel) },
@@ -66,9 +69,16 @@ struct SettingsView: View {
                     delayNotice
                         .padding(.top, 24)
                 }
+
+                subscriptionSection
+                    .padding(.top, 36)
             }
             .padding(24)
         }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView(mastered: GameStats.shared.mastered, dismissible: true)
+        }
+        .sheet(item: $doc) { LegalView(doc: $0) }
         .onAppear {
             streak.refresh()
             refresh()
@@ -108,6 +118,48 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
                     .contentTransition(.numericText())
             }
+        }
+    }
+
+    private var subscriptionSection: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("Подписка")
+                .font(.title2.weight(.semibold))
+                .padding(.bottom, 4)
+
+            if subscription.isSubscribed {
+                Text("Подписка активна — спасибо! Управлять ей можно в настройках Apple ID.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .padding(.bottom, 16)
+            } else {
+                Text("Бесплатно доступны первые \(Subscription.freeWordLimit) выученных слов. Дальше нужна подписка.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .padding(.bottom, 16)
+
+                Button {
+                    showPaywall = true
+                } label: {
+                    Text(subscription.priceLine.map { "Оформить подписку · \($0)" } ?? "Оформить подписку")
+                        .font(.body.weight(.semibold))
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.orange)
+                .padding(.bottom, 12)
+            }
+
+            HStack(spacing: 16) {
+                Button("Восстановить покупки") {
+                    Task { await subscription.restore() }
+                }
+                Button("Конфиденциальность") { doc = .privacy }
+                Button("Условия") { doc = .terms }
+            }
+            .font(.caption)
+            .buttonStyle(.plain)
+            .foregroundStyle(.secondary)
         }
     }
 
